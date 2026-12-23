@@ -63,9 +63,14 @@ def load_data():
 
 @st.cache_resource
 def load_model():
-    with open("model.pkl", "rb") as f:
-        return pickle.load(f)
-
+    try:
+        with open("model.pkl", "rb") as f:
+            return pickle.load(f)
+    except Exception:
+        import subprocess, sys
+        subprocess.run([sys.executable, "train_model.py"], check=True)
+        with open("model.pkl", "rb") as f:
+            return pickle.load(f)
 
 df = load_data()
 bundle = load_model()
